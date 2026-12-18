@@ -1,0 +1,22 @@
+--- a/mtkclient/Library/Connection/usblib.py
++++ b/mtkclient/Library/Connection/usblib.py
+@@ -322,7 +322,7 @@
+             backend = usb.backend.libusb1.get_backend(find_library=lambda x: self._libusb_dll)
+             if backend is not None:
+                 backend.lib.libusb_set_option.argtypes = [c_void_p, c_int]
+-                backend.lib.libusb_set_option(backend.ctx, 1)  # USE_USDK
++                return None  # disabled USE_USBDK on Win11 26200 (enumeration fails with USBError)
+         except Exception:
+             return None
+         return backend
+--- a/mtkclient/config/usb_ids.py
++++ b/mtkclient/config/usb_ids.py
+@@ -4,7 +4,7 @@
+              0x2000: -1,  # MTK Preloader
+              0x2001: -1,  # MTK Preloader
+              0x201D: -1,  # MTK Preloader
+-             0x20FF: -1,  # MTK Preloader
++             # 0x20FF ignored (RMX3430 charging HID interface causes enumeration spam)
+              0x3000: -1},  # MTK Preloader
+     0x1004: {0x6000: 2},  # LG Preloader
+     0x22d9: {0x0006: -1},  # OPPO Preloader

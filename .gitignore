@@ -1,0 +1,36 @@
+# Never commit device dumps, firmware images, logs, or third-party binaries!
+# Partition dumps contain unique IMEI, MAC addresses, DRM keys, and SecCfgV4.
+backup/
+backup_*/
+images/
+tools/
+logs/
+original_used/
+
+# Binary/firmware/archive artifacts
+*.img
+*.bin
+*.apk
+*.exe
+*.msi
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+
+# Logs and local checksums
+*.log
+*_out.txt
+SHA256SUMS*.txt
+
+# Downloaded tooling & Python environments
+mtkclient/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# OS clutter
+.DS_Store
+._*
+Thumbs.db
